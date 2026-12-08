@@ -15,16 +15,20 @@ _entities: dict[str, type[MediaPlayerEntity]] = {}
 
 
 def register_media_player_entity(cls):
-    """注册灯光实体类到实体注册表中.
+    """注册媒体播放器实体类到实体注册表中.
 
     Args:
-        cls: 待注册的实体类，需包含 TYPE 类属性
+        cls: 待注册的实体类，需包含 TYPE 类属性；
+             若包含 TYPES 元组，则按 TYPES 中的每个 TYPE 逐一注册
+             （用于同一型号存在多个设备版本的情况）
 
     Returns:
-        传入的设备控制器类
+        传入的实体类
     """
-    _LOGGER.info("Register: %s", cls.TYPE)
-    _entities[cls.TYPE] = cls
+    device_types = getattr(cls, "TYPES", None) or (cls.TYPE,)
+    for device_type in device_types:
+        _LOGGER.info("Register: %s", device_type)
+        _entities[device_type] = cls
     return cls
 
 

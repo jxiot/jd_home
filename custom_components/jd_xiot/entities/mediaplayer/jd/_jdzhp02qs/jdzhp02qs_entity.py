@@ -11,6 +11,9 @@ from custom_components.jd_xiot.entities.mediaplayer.jd_media_player_mapping impo
     register_media_player_entity,
 )
 from jd_xiot_core.support.typedef.controller.device_controller import DeviceController
+from jd_xiot_device_controller.jd._gateway._jdzhp02qs.device_jdzhp02qs import (
+    DeviceJdzhp02qs,
+)
 from jd_xiot_device_controller.jd._gateway._jdzhp02qs.device_jdzhp02qs_v2 import (
     DeviceJdzhp02qsV2,
 )
@@ -31,6 +34,8 @@ class DeviceJdzhp02qsEntity(MediaPlayerEntity):
     """DeviceJdzhp02qsV2 Entity."""
 
     TYPE: str = DeviceJdzhp02qsV2.TYPE
+    # 同一型号存在 v1 / v2 两个设备版本，两个 TYPE 都注册到本实体
+    TYPES: tuple[str, ...] = (DeviceJdzhp02qs.TYPE, DeviceJdzhp02qsV2.TYPE)
 
     def __init__(
         self,
@@ -41,7 +46,7 @@ class DeviceJdzhp02qsEntity(MediaPlayerEntity):
         """Init Cover Entity."""
         self._client: JingDongClient = client
         self._detail: JoyDeviceDetail = detail
-        self._device: DeviceJdzhp02qsV2 | None = None
+        self._device: DeviceJdzhp02qs | DeviceJdzhp02qsV2 | None = None
 
         # 必须：声明实体唯一 ID（不能重复，用于 HA 识别设备）
         self._attr_unique_id: str = f"jd_xiot_{controller.did}"
@@ -82,7 +87,7 @@ class DeviceJdzhp02qsEntity(MediaPlayerEntity):
         )
 
         # 绑定设备控制器
-        if isinstance(controller, DeviceJdzhp02qsV2):
+        if isinstance(controller, (DeviceJdzhp02qs, DeviceJdzhp02qsV2)):
             self._device = controller
             self._device.set_operator(
                 client.get_property,
@@ -134,8 +139,11 @@ class DeviceJdzhp02qsEntity(MediaPlayerEntity):
         _LOGGER.info("URL: %s", media_id)  # <--- 这里就是你要的 URL！
 
         try:
-            # 直接把 URL 传给设备
-            await self._device.service_voice().action_say().invoke(0, media_id)
+            # 直接把 URL 传给设备（v1 / v2 的语音服务接口不同）
+            if isinstance(self._device, DeviceJdzhp02qsV2):
+                await self._device.service_voice_v2().action_say_v2().invoke(0, media_id)
+            else:
+                await self._device.service_voice().action_say().invoke(0, media_id)
             self._attr_state = MediaPlayerState.PLAYING
             self.async_write_ha_state()
         except ValueError as e:

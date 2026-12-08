@@ -1,0 +1,72 @@
+**简体中文** | [English](README_EN.md)
+
+# JingDong XIoT for Home Assistant
+
+通过局域网中控屏接入京东小家（JD XIoT）智能家居设备的 Home Assistant 自定义集成。
+
+> 本集成基于 `jd-xiot-core` 与 `jd-xiot-device-controller` 两个库实现本地控制，
+> 需要 Home Assistant 与中控屏处于同一局域网。
+
+## 功能
+
+- 通过中控屏 IP 自动获取并添加设备，无需登录京东账号
+- 支持灯光、开关、窗帘、媒体播放器四类实体
+- 支持在集成选项中重新选择要同步的设备
+- 界面支持英文、简体中文、繁体中文
+
+## 支持的设备
+
+| 平台 | 型号 |
+| --- | --- |
+| 灯光 Light | `jdznsd01sy`、`jdznsd02sy`、`jdznsd03sy`、`jdznsd04sy`、`jdzntd01sy`、`jdzntd02sy`、`jdznxtd01sy`、`jdznxtd02sy`、`jdznxtd03sy` |
+| 开关 Switch | `jdzn1kg01lf`、`jdzn1kg04lf`、`jdzn2kg02lf`、`jdzn2kg05lf`、`jdzn3kg03lf`、`jdzn3kg06lf` |
+| 窗帘 Cover | `jdzncl01dy` |
+| 媒体播放器 Media Player | `jdzhp01qs`、`jdzhp02qs` |
+
+## 安装
+
+### 通过 HACS
+
+1. 打开 HACS，点击右上角 `⋮` → **自定义存储库（Custom repositories）**
+2. URL 填写 `https://github.com/jxiot/jd_xiot_ha`，类别选择 **Integration**
+3. 在 HACS 中搜索 **JingDong XIoT** 并下载
+4. 重启 Home Assistant
+
+### 手动安装
+
+下载仓库（或 Release），将 `custom_components/jd_xiot` 整个目录复制到 Home Assistant
+配置目录下的 `custom_components/` 中，然后重启 Home Assistant。
+
+## 配置
+
+1. 进入 **设置 → 设备与服务 → 添加集成**
+2. 搜索 **JingDong XIoT**
+3. 输入中控屏的 IP 地址
+4. 勾选需要添加到 Home Assistant 的设备并提交
+
+修改已添加的设备：在集成卡片上点击 **配置**，重新选择设备后集成会自动重载。
+
+## 依赖
+
+集成安装时会由 Home Assistant 自动从 PyPI 安装以下依赖：
+
+- [`jd-xiot-core`](https://pypi.org/project/jd-xiot-core/)
+- [`jd-xiot-device-controller`](https://pypi.org/project/jd-xiot-device-controller/)
+
+因此要求 Home Assistant 所在环境可以访问 PyPI。
+
+## 故障排查
+
+- **添加集成时无法连接中控屏**：确认 IP 填写正确、中控屏与 Home Assistant
+  在同一网段，并尝试在浏览器打开 `http://<中控屏IP>:8080/device/v1/devices`
+  确认接口可访问。
+- **依赖安装失败**：确认 Home Assistant 能访问 PyPI，并在日志中搜索
+  `custom_components.jd_xiot` 查看具体错误。
+- **设备没有出现**：确认设备型号在上表支持范围内；可在集成选项中重新选择设备，
+  保存后集成会自动重载。
+- **修改代码后不生效**：重启 Home Assistant，并确认 `custom_components/jd_xiot/`
+  下没有残留的 `__pycache__`。
+
+## 许可证
+
+本项目基于 [LICENSE](LICENSE) 授权。
