@@ -1,6 +1,6 @@
 [简体中文](README.md) | **English**
 
-> 📖 Online docs: <https://jxiot.github.io/jd_xiot_ha/>
+> 📖 Online docs: <https://jxiot.github.io/jd_home/>
 
 # JingDong Home for Home Assistant
 
@@ -34,7 +34,7 @@ devices through the central control screen on your local network.
 
 1. Go to **Settings → Marketplace** and accept the warning on first use
 2. Open the `⋮` menu → **Add from link**, enter
-   `https://github.com/jxiot/jd_xiot_ha` (choose **Integration** if asked)
+   `https://github.com/jxiot/jd_home` (choose **Integration** if asked)
 3. Connect GitHub when prompted (<https://github.com/login/device>)
 4. Open **JingDong Home** and select **Install**
 5. Restart Home Assistant
@@ -45,7 +45,7 @@ devices through the central control screen on your local network.
 ### Via HACS (Home Assistant < 2026.11)
 
 1. Open HACS, click `⋮` in the top-right corner → **Custom repositories**
-2. Enter `https://github.com/jxiot/jd_xiot_ha` as the URL and choose
+2. Enter `https://github.com/jxiot/jd_home` as the URL and choose
    **Integration** as the category
 3. Search for **JingDong Home** in HACS and download it
 4. Restart Home Assistant

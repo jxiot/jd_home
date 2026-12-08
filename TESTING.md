@@ -130,7 +130,7 @@ hass --config ~/ha-test/config
 
    ```bash
    mkdir -p <config>/custom_components
-   curl -LO https://github.com/jxiot/jd_xiot_ha/releases/download/v0.1.11/jd_xiot.zip
+   curl -LO https://github.com/jxiot/jd_home/releases/download/v0.1.12/jd_xiot.zip
    unzip -o jd_xiot.zip -d /tmp/jd_xiot_extract
    ```
 
@@ -166,11 +166,11 @@ hass --config ~/ha-test/config
 
 1. **设置 → Marketplace**，首次打开时接受安全警告
 2. 点击右上角 `⋮` → **Add from link**，填入
-   `https://github.com/jxiot/jd_xiot_ha`，点击 **Add**
+   `https://github.com/jxiot/jd_home`，点击 **Add**
 3. 如提示无法识别类型，在 **Type** 中选择 **Integration** 后再次 Add
 4. 添加自定义存储库需要连接 GitHub，按页面提示访问
    <https://github.com/login/device> 输入设备码完成授权
-5. 在列表中打开 **JingDong Home**，点击 **Install**（默认安装最新稳定版 `v0.1.11`）
+5. 在列表中打开 **JingDong Home**，点击 **Install**（默认安装最新稳定版 `v0.1.12`）
 6. 重启 Home Assistant（Marketplace 会生成「需要重启」的修复提示）
 
 ### 方式 C：HACS（仅 Home Assistant < 2026.11）
@@ -185,8 +185,8 @@ hass --config ~/ha-test/config
 > （HA 需要能访问 GitHub）。HACS 就绪后再执行以下步骤：
 
 1. 打开 HACS，点击右上角 `⋮` → **自定义存储库（Custom repositories）**
-2. URL 填写 `https://github.com/jxiot/jd_xiot_ha`，类别选择 **Integration**
-3. 搜索 **JingDong Home**，下载 `v0.1.11`
+2. URL 填写 `https://github.com/jxiot/jd_home`，类别选择 **Integration**
+3. 搜索 **JingDong Home**，下载 `v0.1.12`
 4. 重启 Home Assistant
 
 ## 4. 首次配置
@@ -289,8 +289,8 @@ grep -iE "jd_xiot|jd_xiot_device_controller|jd_xiot_core" <config>/home-assistan
 
 ## 参考
 
-- 仓库：<https://github.com/jxiot/jd_xiot_ha>
-- 发布页：<https://github.com/jxiot/jd_xiot_ha/releases>
+- 仓库：<https://github.com/jxiot/jd_home>
+- 发布页：<https://github.com/jxiot/jd_home/releases>
 - Home Assistant 官方安装页：<https://www.home-assistant.io/installation/>
 - 使用文档：[README.md](README.md)
 
@@ -336,19 +336,19 @@ Choose one of:
 ### Install the integration
 
 - **Manual (recommended)**: download `jd_xiot.zip` from the
-  [latest release](https://github.com/jxiot/jd_xiot_ha/releases), extract it and
+  [latest release](https://github.com/jxiot/jd_home/releases), extract it and
   copy the `jd_xiot/` folder into `<config>/custom_components/`, then restart
   Home Assistant.
 - **Marketplace (built in since Home Assistant 2026.11)**: go to
   **Settings → Marketplace**, accept the warning, open the `⋮` menu →
-  **Add from link**, enter `https://github.com/jxiot/jd_xiot_ha` (type
+  **Add from link**, enter `https://github.com/jxiot/jd_home` (type
   **Integration** if asked), connect GitHub via
   <https://github.com/login/device> when prompted, then open
   **JingDong Home** and select **Install**. Restart Home Assistant afterwards.
 - **HACS (only Home Assistant < 2026.11)**: HACS was replaced by the built-in
   Marketplace and can no longer be installed on 2026.11+. On older versions,
-  add `https://github.com/jxiot/jd_xiot_ha` as a custom repository
-  (category **Integration**), download `v0.1.11` and restart.
+  add `https://github.com/jxiot/jd_home` as a custom repository
+  (category **Integration**), download `v0.1.12` and restart.
 
 ### First-time setup
 

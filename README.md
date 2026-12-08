@@ -1,6 +1,6 @@
 **简体中文** | [English](README_EN.md)
 
-> 📖 在线文档：<https://jxiot.github.io/jd_xiot_ha/>
+> 📖 在线文档：<https://jxiot.github.io/jd_home/>
 
 # JingDong Home for Home Assistant
 
@@ -31,7 +31,7 @@
 
 1. 进入 **设置 → Marketplace**，首次使用需接受安全警告
 2. 点击右上角 `⋮` → **Add from link**，填入
-   `https://github.com/jxiot/jd_xiot_ha` 并添加（提示选择类型时选 **Integration**）
+   `https://github.com/jxiot/jd_home` 并添加（提示选择类型时选 **Integration**）
 3. 按提示连接 GitHub（<https://github.com/login/device> 输入设备码）
 4. 打开 **JingDong Home**，点击 **Install**
 5. 重启 Home Assistant
@@ -41,7 +41,7 @@
 ### 通过 HACS（Home Assistant < 2026.11）
 
 1. 打开 HACS，点击右上角 `⋮` → **自定义存储库（Custom repositories）**
-2. URL 填写 `https://github.com/jxiot/jd_xiot_ha`，类别选择 **Integration**
+2. URL 填写 `https://github.com/jxiot/jd_home`，类别选择 **Integration**
 3. 在 HACS 中搜索 **JingDong Home** 并下载
 4. 重启 Home Assistant
 

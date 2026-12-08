@@ -10,10 +10,10 @@
     "@gkcity"
   ],
   "config_flow": true,
-  "documentation": "https://github.com/jxiot/jd_xiot_ha",
+  "documentation": "https://github.com/jxiot/jd_home",
   "integration_type": "hub",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/jxiot/jd_xiot_ha/issues",
+  "issue_tracker": "https://github.com/jxiot/jd_home/issues",
   "requirements": [
     "jd-xiot-core>=0.0.16",
     "jd-xiot-device-controller>=0.1.3"
