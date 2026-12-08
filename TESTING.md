@@ -3,36 +3,126 @@
 # JingDong XIoT 人工测试指南
 
 用于在 Home Assistant 中安装并人工验证 `jd_xiot` 集成。
-建议使用干净的 Home Assistant 实例，以便同时验证依赖安装与首次配置。
+建议使用干净或独立的 Home Assistant 实例，以便同时验证依赖安装与首次配置。
 
-## 1. 前置条件
+## 1. 安装 Home Assistant
 
-- Home Assistant **2024.6+**（显示品牌图标需要 2026.3+，功能本身不受影响）
+本集成要求 Home Assistant **2024.6+**，建议直接使用最新稳定版。
+共有三种安装方式，按测试目的选择：
+
+| 方式 | 适用场景 | 难度 |
+| --- | --- | --- |
+| Home Assistant OS（HAOS） | 推荐；最接近最终用户环境，适合发布验证 | 低 |
+| Docker | 在 Mac / Linux / Windows 上快速搭一个独立测试实例 | 低 |
+| Core（Python venv） | 开发调试，需要自行维护 Python 环境 | 高 |
+
+安装完成后，下文的「配置目录」指：
+
+- HAOS：`/config`（通过 Samba、SSH 或 File Editor 附加组件访问）
+- Docker：容器映射到宿主机的目录（本指南使用 `~/ha-test/config`）
+- Core：`hass --config` 指定的目录（本指南使用 `~/ha-test/config`）
+
+### 1.1 方式 A：Home Assistant OS（推荐）
+
+1. 准备硬件：树莓派 4/5、x86-64 小主机或虚拟机；建议 ≥2 GB 内存、≥32 GB 存储
+2. 从官方安装页下载对应平台的镜像：
+   <https://www.home-assistant.io/installation/>
+3. 使用 Raspberry Pi Imager（树莓派）或 BalenaEtcher（x86 U 盘/SSD）烧录镜像
+4. 设备接网线（优先）或配置 Wi-Fi 后上电，首次启动需要 5–10 分钟
+5. 浏览器访问 `http://homeassistant.local:8123`（或 `http://<设备IP>:8123`）
+6. 按页面提示创建账号，完成初始化（onboarding）
+7. 安装 **Samba share**、**SSH & Web Terminal** 或 **File Editor** 附加组件，
+   以便访问 `/config` 目录安装自定义集成
+
+### 1.2 方式 B：Docker（最快的测试方式）
+
+要求：已安装 Docker（macOS / Windows 使用 Docker Desktop）。
+
+1. 创建配置目录并启动容器：
+
+   ```bash
+   mkdir -p ~/ha-test/config
+
+   docker run -d \
+     --name ha-test \
+     --restart unless-stopped \
+     --stop-timeout 30 \
+     -v ~/ha-test/config:/config \
+     -p 8123:8123 \
+     homeassistant/home-assistant:stable
+   ```
+
+   > Linux 上如需与中控屏同网段发现更稳定，可把 `-p 8123:8123`
+   > 换成 `--network host`（此时直接访问 `http://<主机IP>:8123`）。
+   > macOS / Windows 的 Docker Desktop 不支持 host 网络，保持端口映射即可，
+   > 容器出站访问局域网设备不受影响。
+
+2. 查看日志，等待初始化完成：
+
+   ```bash
+   docker logs -f ha-test
+   ```
+
+   看到 `Home Assistant initialized` 或 `Starting Home Assistant REST API` 即可。
+
+3. 打开 <http://localhost:8123>，创建账号完成初始化。
+
+4. 之后本指南中的「配置目录」为 `~/ha-test/config`，重启命令：
+
+   ```bash
+   docker restart ha-test
+   ```
+
+**可选：使用 docker compose**
+
+```yaml
+services:
+  homeassistant:
+    container_name: ha-test
+    image: homeassistant/home-assistant:stable
+    restart: unless-stopped
+    stop_grace_period: 30s
+    volumes:
+      - ./config:/config
+      - /etc/localtime:/etc/localtime:ro
+    ports:
+      - "8123:8123"
+```
+
+保存为 `docker-compose.yml` 后执行 `docker compose up -d`。
+
+### 1.3 方式 C：Home Assistant Core（Python venv）
+
+适合熟悉 Python 的开发人员，需要自行维护 Python 版本（按官方安装页要求，
+当前为 Python 3.13+）。
+
+```bash
+python3.13 -m venv ~/ha-venv
+source ~/ha-venv/bin/activate
+pip install --upgrade pip
+pip install homeassistant
+
+mkdir -p ~/ha-test/config
+hass --config ~/ha-test/config
+```
+
+浏览器访问 <http://localhost:8123> 完成初始化。
+此方式没有 Supervisor / 附加组件，依赖直接安装在 venv 中。
+
+### 1.4 初始化检查
+
+- [ ] 能打开 Home Assistant 登录页并完成初始化
+- [ ] **设置 → 关于** 中版本号 ≥ 2024.6（看品牌图标需 ≥ 2026.3）
+- [ ] 已确认配置目录位置，可以写入 `custom_components/`
+
+## 2. 前置条件检查
+
 - Home Assistant 与中控屏处于**同一局域网**
 - 浏览器能打开 `http://<中控屏IP>:8080/device/v1/devices` 并返回 JSON
 - Home Assistant 所在环境可以访问 **PyPI**（首次启动需要安装依赖）
 - 设备型号在 [README](README.md#支持的设备) 的支持列表内
 
-## 2. 搭建测试环境（可选）
-
-已有 Home Assistant 可跳过本节。使用 Docker 快速启动一个独立实例：
-
-```bash
-mkdir -p ~/ha-test/config
-
-docker run -d \
-  --name ha-test \
-  --restart unless-stopped \
-  -v ~/ha-test/config:/config \
-  -p 8123:8123 \
-  homeassistant/home-assistant:stable
-```
-
-打开 <http://localhost:8123> 完成初始化。此后的「配置目录」即 `~/ha-test/config`。
-
-> Home Assistant OS 用户可通过 Samba、SSH 或 File Editor 附加组件访问配置目录。
-
-## 3. 安装
+## 3. 安装集成
 
 ### 方式 A：手动安装（推荐，最接近发布包）
 
@@ -49,16 +139,12 @@ docker run -d \
    <config>/custom_components/jd_xiot/manifest.json
    ```
 
-3. 重启 Home Assistant：
-
-   ```bash
-   docker restart ha-test
-   ```
+3. 重启 Home Assistant（Docker 环境：`docker restart ha-test`）
 
 4. 查看日志，确认依赖安装成功：
 
    ```bash
-   grep -iE "jd_xiot|jd-xiot" ~/ha-test/config/home-assistant.log
+   grep -iE "jd_xiot|jd-xiot" <config>/home-assistant.log
    ```
 
    首次启动会自动从 PyPI 安装 `jd-xiot-core` 与 `jd-xiot-device-controller`，
@@ -130,7 +216,7 @@ v1（`...:1`）与 v2（`...:2`）两个设备版本：
 日志过滤：
 
 ```bash
-grep -iE "jd_xiot|jd_xiot_device_controller|jd_xiot_core" ~/ha-test/config/home-assistant.log
+grep -iE "jd_xiot|jd_xiot_device_controller|jd_xiot_core" <config>/home-assistant.log
 ```
 
 ## 7. 选项与持久化
@@ -173,6 +259,7 @@ grep -iE "jd_xiot|jd_xiot_device_controller|jd_xiot_core" ~/ha-test/config/home-
 
 - 仓库：<https://github.com/jxiot/jd_xiot_ha>
 - 发布页：<https://github.com/jxiot/jd_xiot_ha/releases>
+- Home Assistant 官方安装页：<https://www.home-assistant.io/installation/>
 - 使用文档：[README.md](README.md)
 
 ---
@@ -180,19 +267,41 @@ grep -iE "jd_xiot|jd_xiot_device_controller|jd_xiot_core" ~/ha-test/config/home-
 ## English
 
 Manual test guide for installing and verifying the `jd_xiot` integration in
-Home Assistant. A clean Home Assistant instance is recommended so that
-dependency installation and first-time setup are both exercised.
+Home Assistant. A clean or dedicated Home Assistant instance is recommended so
+that dependency installation and first-time setup are both exercised.
+
+### Install Home Assistant
+
+Home Assistant **2024.6+** is required (brand icon display requires 2026.3+).
+Choose one of:
+
+- **Home Assistant OS (recommended)**: download the image for your hardware from
+  <https://www.home-assistant.io/installation/>, flash it, boot and complete
+  onboarding at `http://homeassistant.local:8123`. Access `/config` through the
+  Samba, SSH or File Editor add-on.
+- **Docker (fastest for testing)**:
+
+  ```bash
+  mkdir -p ~/ha-test/config
+  docker run -d --name ha-test --restart unless-stopped --stop-timeout 30 \
+    -v ~/ha-test/config:/config -p 8123:8123 \
+    homeassistant/home-assistant:stable
+  ```
+
+  Open <http://localhost:8123>; the config directory is `~/ha-test/config`.
+
+- **Core (Python venv, advanced)**: create a venv, `pip install homeassistant`,
+  then run `hass --config ~/ha-test/config`.
 
 ### Prerequisites
 
-- Home Assistant **2024.6+** (brand icon display requires 2026.3+)
 - Home Assistant and the central control screen on the **same LAN**
 - The screen's device API is reachable:
   `http://<screen-ip>:8080/device/v1/devices`
 - Home Assistant can reach **PyPI** (dependencies are installed on first start)
 - The device model is listed in the [README](README_EN.md#supported-devices)
 
-### Install
+### Install the integration
 
 - **Manual (recommended)**: download `jd_xiot.zip` from the
   [latest release](https://github.com/jxiot/jd_xiot_ha/releases), extract it and
