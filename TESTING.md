@@ -2,7 +2,7 @@
 
 # JingDong Home 人工测试指南
 
-用于在 Home Assistant 中安装并人工验证 `jd_xiot` 集成。
+用于在 Home Assistant 中安装并人工验证 `jd_home` 集成。
 建议使用干净或独立的 Home Assistant 实例，以便同时验证依赖安装与首次配置。
 
 ## 1. 安装 Home Assistant
@@ -130,20 +130,20 @@ hass --config ~/ha-test/config
 
    ```bash
    mkdir -p <config>/custom_components
-   curl -LO https://github.com/jxiot/jd_home/releases/download/v0.1.12/jd_xiot.zip
-   unzip -o jd_xiot.zip -d /tmp/jd_xiot_extract
+   curl -LO https://github.com/jxiot/jd_home/releases/download/v0.1.13/jd_home.zip
+   unzip -o jd_home.zip -d /tmp/jd_home_extract
    ```
 
-2. 将解压出的 `jd_xiot/` 整个目录放到配置目录的 `custom_components/` 下：
+2. 将解压出的 `jd_home/` 整个目录放到配置目录的 `custom_components/` 下：
 
    ```bash
-   cp -R /tmp/jd_xiot_extract/jd_xiot <config>/custom_components/
+   cp -R /tmp/jd_home_extract/jd_home <config>/custom_components/
    ```
 
    最终路径应为：
 
    ```
-   <config>/custom_components/jd_xiot/manifest.json
+   <config>/custom_components/jd_home/manifest.json
    ```
 
 3. 重启 Home Assistant（Docker 环境：`docker restart ha-test`）
@@ -151,7 +151,7 @@ hass --config ~/ha-test/config
 4. 查看日志，确认依赖安装成功：
 
    ```bash
-   grep -iE "jd_xiot|jd-xiot" <config>/home-assistant.log
+   grep -iE "jd_home|jd-xiot" <config>/home-assistant.log
    ```
 
    首次启动会自动从 PyPI 安装 `jd-xiot-core` 与 `jd-xiot-device-controller`，
@@ -170,7 +170,7 @@ hass --config ~/ha-test/config
 3. 如提示无法识别类型，在 **Type** 中选择 **Integration** 后再次 Add
 4. 添加自定义存储库需要连接 GitHub，按页面提示访问
    <https://github.com/login/device> 输入设备码完成授权
-5. 在列表中打开 **JingDong Home**，点击 **Install**（默认安装最新稳定版 `v0.1.12`）
+5. 在列表中打开 **JingDong Home**，点击 **Install**（默认安装最新稳定版 `v0.1.13`）
 6. 重启 Home Assistant（Marketplace 会生成「需要重启」的修复提示）
 
 ### 方式 C：HACS（仅 Home Assistant < 2026.11）
@@ -186,7 +186,7 @@ hass --config ~/ha-test/config
 
 1. 打开 HACS，点击右上角 `⋮` → **自定义存储库（Custom repositories）**
 2. URL 填写 `https://github.com/jxiot/jd_home`，类别选择 **Integration**
-3. 搜索 **JingDong Home**，下载 `v0.1.12`
+3. 搜索 **JingDong Home**，下载 `v0.1.13`
 4. 重启 Home Assistant
 
 ## 4. 首次配置
@@ -202,7 +202,7 @@ hass --config ~/ha-test/config
 - [ ] 设备与服务页面出现对应设备
 - [ ] 设备图标为京东小家官方图标（Home Assistant 2026.3+）
 - [ ] 灯光 / 开关 / 窗帘 / 媒体播放器实体已生成
-- [ ] 实体 `unique_id` 形如 `jd_xiot_<did>`
+- [ ] 实体 `unique_id` 形如 `jd_home_<did>`
 
 ## 5. 功能验证清单
 
@@ -248,7 +248,7 @@ v1（`...:1`）与 v2（`...:2`）两个设备版本：
 日志过滤：
 
 ```bash
-grep -iE "jd_xiot|jd_xiot_device_controller|jd_xiot_core" <config>/home-assistant.log
+grep -iE "jd_home|jd_xiot_device_controller|jd_xiot_core" <config>/home-assistant.log
 ```
 
 ## 7. 选项与持久化
@@ -277,13 +277,13 @@ grep -iE "jd_xiot|jd_xiot_device_controller|jd_xiot_core" <config>/home-assistan
 
   应满足 `jd-xiot-core>=0.0.16`、`jd-xiot-device-controller>=0.1.3`
 
-- 修改代码后不生效：重启 Home Assistant，并确认 `custom_components/jd_xiot/`
+- 修改代码后不生效：重启 Home Assistant，并确认 `custom_components/jd_home/`
   下没有残留的 `__pycache__`
 
 ## 10. 清理
 
 1. 设置 → 设备与服务 → JingDong Home → 删除集成
-2. 删除 `custom_components/jd_xiot/` 目录（含 `__pycache__`）
+2. 删除 `custom_components/jd_home/` 目录（含 `__pycache__`）
 3. 重启 Home Assistant
 4. 如使用本指南的 Docker 实例：`docker rm -f ha-test && rm -rf ~/ha-test`
 
@@ -298,7 +298,7 @@ grep -iE "jd_xiot|jd_xiot_device_controller|jd_xiot_core" <config>/home-assistan
 
 ## English
 
-Manual test guide for installing and verifying the `jd_xiot` integration in
+Manual test guide for installing and verifying the `jd_home` integration in
 Home Assistant. A clean or dedicated Home Assistant instance is recommended so
 that dependency installation and first-time setup are both exercised.
 
@@ -335,9 +335,9 @@ Choose one of:
 
 ### Install the integration
 
-- **Manual (recommended)**: download `jd_xiot.zip` from the
+- **Manual (recommended)**: download `jd_home.zip` from the
   [latest release](https://github.com/jxiot/jd_home/releases), extract it and
-  copy the `jd_xiot/` folder into `<config>/custom_components/`, then restart
+  copy the `jd_home/` folder into `<config>/custom_components/`, then restart
   Home Assistant.
 - **Marketplace (built in since Home Assistant 2026.11)**: go to
   **Settings → Marketplace**, accept the warning, open the `⋮` menu →
@@ -348,7 +348,7 @@ Choose one of:
 - **HACS (only Home Assistant < 2026.11)**: HACS was replaced by the built-in
   Marketplace and can no longer be installed on 2026.11+. On older versions,
   add `https://github.com/jxiot/jd_home` as a custom repository
-  (category **Integration**), download `v0.1.12` and restart.
+  (category **Integration**), download `v0.1.13` and restart.
 
 ### First-time setup
 
@@ -372,6 +372,6 @@ Choose one of:
 
 ### Troubleshooting
 
-- Check logs for `jd_xiot`, `jd_xiot_device_controller`, `jd_xiot_core`
+- Check logs for `jd_home`, `jd_xiot_device_controller`, `jd_xiot_core`
 - Verify dependency versions: `pip show jd-xiot-core jd-xiot-device-controller`
-- Ensure no stale `__pycache__` under `custom_components/jd_xiot/`
+- Ensure no stale `__pycache__` under `custom_components/jd_home/`

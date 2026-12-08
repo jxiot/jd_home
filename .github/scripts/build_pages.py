@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "_site"
 REPO_URL = "https://github.com/jxiot/jd_home"
 BLOB_URL = f"{REPO_URL}/blob/main"
-BRAND_ICON = ROOT / "custom_components/jd_xiot/brand/icon.png"
+BRAND_ICON = ROOT / "custom_components/jd_home/brand/icon.png"
 
 CSS = """
 :root {

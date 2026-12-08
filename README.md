@@ -45,9 +45,13 @@
 3. 在 HACS 中搜索 **JingDong Home** 并下载
 4. 重启 Home Assistant
 
+> **从 0.1.12 及更早版本升级**：集成目录与集成域名由 `jd_xiot` 改为 `jd_home`。
+> 升级前请在「设置 → 设备与服务」中删除旧的 **JingDong Home** 集成，并清理其残留实体，
+> 然后按上述方式安装新版本并重新添加集成。
+
 ### 手动安装
 
-下载仓库（或 Release），将 `custom_components/jd_xiot` 整个目录复制到 Home Assistant
+下载仓库（或 Release），将 `custom_components/jd_home` 整个目录复制到 Home Assistant
 配置目录下的 `custom_components/` 中，然后重启 Home Assistant。
 
 ## 配置
@@ -74,10 +78,10 @@
   在同一网段，并尝试在浏览器打开 `http://<中控屏IP>:8080/device/v1/devices`
   确认接口可访问。
 - **依赖安装失败**：确认 Home Assistant 能访问 PyPI，并在日志中搜索
-  `custom_components.jd_xiot` 查看具体错误。
+  `custom_components.jd_home` 查看具体错误。
 - **设备没有出现**：确认设备型号在上表支持范围内；可在集成选项中重新选择设备，
   保存后集成会自动重载。
-- **修改代码后不生效**：重启 Home Assistant，并确认 `custom_components/jd_xiot/`
+- **修改代码后不生效**：重启 Home Assistant，并确认 `custom_components/jd_home/`
   下没有残留的 `__pycache__`。
 
 ## 测试

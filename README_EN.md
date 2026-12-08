@@ -50,10 +50,15 @@ devices through the central control screen on your local network.
 3. Search for **JingDong Home** in HACS and download it
 4. Restart Home Assistant
 
+> **Upgrading from 0.1.12 or earlier**: the integration folder and domain changed
+> from `jd_xiot` to `jd_home`. Remove the old **JingDong Home** integration (and its
+> leftover entities) under **Settings → Devices & Services**, then install this
+> version and add the integration again.
+
 ### Manual installation
 
 Download the repository (or a Release) and copy the whole
-`custom_components/jd_xiot` directory into the `custom_components/` folder of
+`custom_components/jd_home` directory into the `custom_components/` folder of
 your Home Assistant configuration directory, then restart Home Assistant.
 
 ## Configuration
@@ -83,12 +88,12 @@ Your Home Assistant environment therefore needs access to PyPI.
   Assistant; try opening `http://<screen-ip>:8080/device/v1/devices` in a
   browser to confirm the API is reachable.
 - **Dependency installation fails**: check that Home Assistant can reach PyPI
-  and search the logs for `custom_components.jd_xiot` to see the exact error.
+  and search the logs for `custom_components.jd_home` to see the exact error.
 - **Devices do not show up**: check that the model is in the supported list
   above; you can also re-select devices in the integration options — the
   integration reloads automatically after saving.
 - **Code changes have no effect**: restart Home Assistant and make sure no
-  stale `__pycache__` remains under `custom_components/jd_xiot/`.
+  stale `__pycache__` remains under `custom_components/jd_home/`.
 
 ## Testing
 

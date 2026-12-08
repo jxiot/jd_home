@@ -1,0 +1,22 @@
+{
+  "domain": "jd_home",
+  "name": "JingDong Home",
+  "categories": [
+    "hubs_protocols.smart_home_hubs",
+    "lighting.bulbs_lamps",
+    "plugs_switches"
+  ],
+  "codeowners": [
+    "@gkcity"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/jxiot/jd_home",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/jxiot/jd_home/issues",
+  "requirements": [
+    "jd-xiot-core>=0.0.16",
+    "jd-xiot-device-controller>=0.1.3"
+  ],
+  "version": "0.1.13"
+}
