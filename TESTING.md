@@ -129,11 +129,18 @@ hass --config ~/ha-test/config
 1. 下载 Release 资产并解压：
 
    ```bash
+   mkdir -p <config>/custom_components
    curl -LO https://github.com/jxiot/jd_xiot_ha/releases/download/v0.1.11/jd_xiot.zip
-   unzip jd_xiot.zip
+   unzip -o jd_xiot.zip -d /tmp/jd_xiot_extract
    ```
 
 2. 将解压出的 `jd_xiot/` 整个目录放到配置目录的 `custom_components/` 下：
+
+   ```bash
+   cp -R /tmp/jd_xiot_extract/jd_xiot <config>/custom_components/
+   ```
+
+   最终路径应为：
 
    ```
    <config>/custom_components/jd_xiot/manifest.json
@@ -151,6 +158,28 @@ hass --config ~/ha-test/config
    通常需要几十秒。
 
 ### 方式 B：HACS
+
+> HACS 不是 Home Assistant 自带组件，需要先安装 HACS 本身。
+>
+> 在 HA 容器内执行官方安装脚本：
+>
+> ```bash
+> docker exec -it ha-test bash -c "wget -O - https://get.hacs.xyz | bash -"
+> docker restart ha-test
+> ```
+>
+> 或手动安装（在宿主机执行）：
+>
+> ```bash
+> mkdir -p ~/ha-test/config/custom_components
+> curl -L -o /tmp/hacs.zip https://github.com/hacs/integration/releases/latest/download/hacs.zip
+> unzip -o /tmp/hacs.zip -d ~/ha-test/config/custom_components/hacs
+> docker restart ha-test
+> ```
+>
+> 重启后在「添加集成」中搜索 **HACS**，按提示访问
+> <https://github.com/login/device> 输入设备码完成 GitHub 授权
+> （HA 需要能访问 GitHub）。HACS 就绪后再执行以下步骤：
 
 1. 打开 HACS，点击右上角 `⋮` → **自定义存储库（Custom repositories）**
 2. URL 填写 `https://github.com/jxiot/jd_xiot_ha`，类别选择 **Integration**
@@ -307,7 +336,9 @@ Choose one of:
   [latest release](https://github.com/jxiot/jd_xiot_ha/releases), extract it and
   copy the `jd_xiot/` folder into `<config>/custom_components/`, then restart
   Home Assistant.
-- **HACS**: add `https://github.com/jxiot/jd_xiot_ha` as a custom repository
+- **HACS**: HACS is not bundled with Home Assistant. Install HACS first
+  (see <https://hacs.xyz/docs/use/download/download/>), then add
+  `https://github.com/jxiot/jd_xiot_ha` as a custom repository
   (category **Integration**), download `v0.1.11` and restart.
 
 ### First-time setup
