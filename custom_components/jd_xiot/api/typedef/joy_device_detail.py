@@ -25,6 +25,18 @@ class JoyDeviceDetail(TypedDict):
     summary: Summary
     additional: JoyDeviceAdditional
 
+
+def device_type_name(summary: Summary) -> str:
+    """取设备类型 URN 的 name 字段，用于设备名称缺失时兜底.
+
+    例如 urn:jd-spec:device:switch:0000000a:jd:jdzn2kg02lf 取到 "switch"。
+    """
+    device_type = summary.type
+    if device_type is None:
+        return ""
+    return device_type.name
+
+
 def joy_device_additional_decode(data: dict[str, Any]) -> JoyDeviceAdditional:
     """Convert a dict to JoyDeviceAdditional. Strict type checking: raises KeyError if fields missing."""
 
@@ -67,7 +79,9 @@ def joy_device_additional_decode_local(data: dict[str, Any]) -> JoyDeviceAdditio
     product_id: int = 0
     model_id: int = 0
     user_device_id: int = data["userDeviceId"]
-    name: str = data.get("name") or data.get("productName") or "?"
+    name: str = data.get("name") or data.get("productName") or ""
+    if isinstance(name, str):
+        name = name.strip()
 
     # 强制类型校验（确保不会把 int/None 混进去）
     if not isinstance(name, str):
@@ -140,6 +154,10 @@ def joy_device_detail_decode_local(data: dict[str, Any]) -> JoyDeviceDetail:
     if summary is None:
         raise TypeError("summary is None")
 
+    # 设备名称缺失时，用设备类型 URN 的 name 字段兜底（如 switch）
+    if not additional["name"]:
+        additional["name"] = device_type_name(summary)
+
     # 强类型返回
     return JoyDeviceDetail(
         did=did, userDeviceId=user_device_id, summary=summary, additional=additional
@@ -172,6 +190,10 @@ def joy_device_detail_decode(data: dict[str, Any]) -> JoyDeviceDetail:
     if summary is None:
         raise TypeError("summary is None")
 
+    # 设备名称缺失时，用设备类型 URN 的 name 字段兜底（如 switch）
+    if not additional["name"]:
+        additional["name"] = device_type_name(summary)
+
     # 强类型返回
     return JoyDeviceDetail(
         did=did, userDeviceId=user_device_id, summary=summary, additional=additional
@@ -198,6 +220,10 @@ def joy_device_detail_decode_safe(
 
         if summary is None:
             return None
+
+        # 设备名称缺失时，用设备类型 URN 的 name 字段兜底（如 switch）
+        if not additional["name"]:
+            additional["name"] = device_type_name(summary)
 
         return JoyDeviceDetail(
             did=did, userDeviceId=user_device_id, summary=summary, additional=additional
