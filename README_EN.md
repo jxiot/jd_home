@@ -1,5 +1,7 @@
 [简体中文](README.md) | **English**
 
+> 📖 Online docs: <https://jxiot.github.io/jd_xiot_ha/>
+
 # JingDong Home for Home Assistant
 
 A custom Home Assistant integration that connects JingDong Home smart-home

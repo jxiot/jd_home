@@ -1,5 +1,7 @@
 **简体中文** | [English](README_EN.md)
 
+> 📖 在线文档：<https://jxiot.github.io/jd_xiot_ha/>
+
 # JingDong Home for Home Assistant
 
 通过局域网中控屏接入京东小家（JD Home）智能家居设备的 Home Assistant 自定义集成。
