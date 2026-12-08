@@ -76,6 +76,10 @@ Your Home Assistant environment therefore needs access to PyPI.
 - **Code changes have no effect**: restart Home Assistant and make sure no
   stale `__pycache__` remains under `custom_components/jd_xiot/`.
 
+## Testing
+
+See [TESTING.md](TESTING.md) for the manual installation and verification steps.
+
 ## License
 
 This project is licensed under the terms of [LICENSE](LICENSE).

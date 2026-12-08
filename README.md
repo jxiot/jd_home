@@ -67,6 +67,10 @@
 - **修改代码后不生效**：重启 Home Assistant，并确认 `custom_components/jd_xiot/`
   下没有残留的 `__pycache__`。
 
+## 测试
+
+安装与功能的人工验证步骤见 [TESTING.md](TESTING.md)。
+
 ## 许可证
 
 本项目基于 [LICENSE](LICENSE) 授权。
