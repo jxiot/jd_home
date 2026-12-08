@@ -28,7 +28,19 @@ smart-home devices through the central control screen on your local network.
 
 ## Installation
 
-### Via HACS
+### Via Marketplace (built in since Home Assistant 2026.11)
+
+1. Go to **Settings → Marketplace** and accept the warning on first use
+2. Open the `⋮` menu → **Add from link**, enter
+   `https://github.com/jxiot/jd_xiot_ha` (choose **Integration** if asked)
+3. Connect GitHub when prompted (<https://github.com/login/device>)
+4. Open **JingDong XIoT** and select **Install**
+5. Restart Home Assistant
+
+> HACS was replaced by the built-in Marketplace in Home Assistant 2026.11;
+> use the steps above on newer versions.
+
+### Via HACS (Home Assistant < 2026.11)
 
 1. Open HACS, click `⋮` in the top-right corner → **Custom repositories**
 2. Enter `https://github.com/jxiot/jd_xiot_ha` as the URL and choose

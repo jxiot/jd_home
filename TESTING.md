@@ -157,26 +157,29 @@ hass --config ~/ha-test/config
    首次启动会自动从 PyPI 安装 `jd-xiot-core` 与 `jd-xiot-device-controller`，
    通常需要几十秒。
 
-### 方式 B：HACS
+### 方式 B：Marketplace（Home Assistant 2026.11+ 内置）
 
-> HACS 不是 Home Assistant 自带组件，需要先安装 HACS 本身。
+> Home Assistant 2026.11 起，HACS 已被内置的 **Marketplace** 取代
+> （升级时 HACS 会被自动移除，已装内容自动迁移）。
+> Marketplace 无需安装，管理员可直接使用。
+> 本仓库包含 `hacs.json`，可直接作为自定义存储库添加。
+
+1. **设置 → Marketplace**，首次打开时接受安全警告
+2. 点击右上角 `⋮` → **Add from link**，填入
+   `https://github.com/jxiot/jd_xiot_ha`，点击 **Add**
+3. 如提示无法识别类型，在 **Type** 中选择 **Integration** 后再次 Add
+4. 添加自定义存储库需要连接 GitHub，按页面提示访问
+   <https://github.com/login/device> 输入设备码完成授权
+5. 在列表中打开 **JingDong XIoT**，点击 **Install**（默认安装最新稳定版 `v0.1.11`）
+6. 重启 Home Assistant（Marketplace 会生成「需要重启」的修复提示）
+
+### 方式 C：HACS（仅 Home Assistant < 2026.11）
+
+> HACS 在 2026.11 及更新版本上已无法安装（`get.hacs.xyz` 脚本会直接报错），
+> 新版本请使用方式 B。以下步骤仅适用于 2026.11 之前的 Home Assistant。
 >
-> 在 HA 容器内执行官方安装脚本：
->
-> ```bash
-> docker exec -it ha-test bash -c "wget -O - https://get.hacs.xyz | bash -"
-> docker restart ha-test
-> ```
->
-> 或手动安装（在宿主机执行）：
->
-> ```bash
-> mkdir -p ~/ha-test/config/custom_components
-> curl -L -o /tmp/hacs.zip https://github.com/hacs/integration/releases/latest/download/hacs.zip
-> unzip -o /tmp/hacs.zip -d ~/ha-test/config/custom_components/hacs
-> docker restart ha-test
-> ```
->
+> HACS 不是 Home Assistant 自带组件，需要先安装 HACS 本身，
+> 安装方法见 <https://hacs.xyz/docs/use/download/download/>。
 > 重启后在「添加集成」中搜索 **HACS**，按提示访问
 > <https://github.com/login/device> 输入设备码完成 GitHub 授权
 > （HA 需要能访问 GitHub）。HACS 就绪后再执行以下步骤：
@@ -336,9 +339,15 @@ Choose one of:
   [latest release](https://github.com/jxiot/jd_xiot_ha/releases), extract it and
   copy the `jd_xiot/` folder into `<config>/custom_components/`, then restart
   Home Assistant.
-- **HACS**: HACS is not bundled with Home Assistant. Install HACS first
-  (see <https://hacs.xyz/docs/use/download/download/>), then add
-  `https://github.com/jxiot/jd_xiot_ha` as a custom repository
+- **Marketplace (built in since Home Assistant 2026.11)**: go to
+  **Settings → Marketplace**, accept the warning, open the `⋮` menu →
+  **Add from link**, enter `https://github.com/jxiot/jd_xiot_ha` (type
+  **Integration** if asked), connect GitHub via
+  <https://github.com/login/device> when prompted, then open
+  **JingDong XIoT** and select **Install**. Restart Home Assistant afterwards.
+- **HACS (only Home Assistant < 2026.11)**: HACS was replaced by the built-in
+  Marketplace and can no longer be installed on 2026.11+. On older versions,
+  add `https://github.com/jxiot/jd_xiot_ha` as a custom repository
   (category **Integration**), download `v0.1.11` and restart.
 
 ### First-time setup
