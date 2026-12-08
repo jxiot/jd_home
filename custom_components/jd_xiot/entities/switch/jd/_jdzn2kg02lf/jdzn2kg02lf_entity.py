@@ -53,7 +53,7 @@ class DeviceJdzn2kg02lfEntity1(SwitchEntity):
         self._attr_device_info = DeviceInfo(
             identifiers = {(DOMAIN, detail["did"])},
             name = detail['additional']['name'],
-            manufacturer = "京东智能",
+            manufacturer = "京东小家",
             model = f"Switch {detail["did"]}",
         )
         if isinstance(controller, DeviceJdzn2kg02lf):
@@ -152,7 +152,7 @@ class DeviceJdzn2kg02lfEntity2(SwitchEntity):
         self._attr_device_info = DeviceInfo(
             identifiers = {(DOMAIN, detail["did"])},
             name = detail['additional']['name'],
-            manufacturer = "京东智能",
+            manufacturer = "京东小家",
             model = f"Switch {detail["did"]}",
         )
 

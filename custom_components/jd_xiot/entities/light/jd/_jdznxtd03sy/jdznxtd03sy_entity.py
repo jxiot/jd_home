@@ -77,7 +77,7 @@ class DeviceJdznxtd03syEntity(LightEntity):
         self._attr_device_info = DeviceInfo(
             identifiers = {(DOMAIN, detail["did"])},
             name = detail['additional']['name'],
-            manufacturer = "京东智能",
+            manufacturer = "京东小家",
             model = f"Cover {detail["did"]}",
         )
 
