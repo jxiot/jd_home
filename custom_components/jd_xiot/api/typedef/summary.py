@@ -1,4 +1,4 @@
-"""Summary for the JingDong XIoT integration."""
+"""Summary for the JingDong Home integration."""
 
 
 

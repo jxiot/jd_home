@@ -34,10 +34,10 @@ async def async_setup_entry(
     # 2. 从 entry.data 获取保存的设备ID列表（添加集成时选择的设备）
     selected_device_ids: list[str] = entry.data.get(SELECTED_DEVICE_IDS, [])
 
-    _LOGGER.info("Selected device IDs for JD XIoT: %s", selected_device_ids)
+    _LOGGER.info("Selected device IDs for JD Home: %s", selected_device_ids)
 
     if not selected_device_ids:
-        _LOGGER.warning("No devices selected for JD XIoT integration")
+        _LOGGER.warning("No devices selected for JD Home integration")
         async_add_entities([])
         return
 

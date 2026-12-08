@@ -1,4 +1,4 @@
-"""The JingDong XIoT integration."""
+"""The JingDong Home integration."""
 
 import logging
 
@@ -19,7 +19,7 @@ type JdXiotConfigEntry = ConfigEntry[JingDongClient]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: JdXiotConfigEntry) -> bool:
-    """Set up JingDong XIoT from a config entry."""
+    """Set up JingDong Home from a config entry."""
 
     ip = entry.data[JD_CENTRAL_SCREEN_IP]
 

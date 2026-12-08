@@ -1,4 +1,4 @@
-"""Config flow for JingDong XIoT."""
+"""Config flow for JingDong Home."""
 
 import logging
 
@@ -18,7 +18,7 @@ _LOGGER = logging.getLogger(__name__)
 DATA_SCHEMA_CENTRAL_SCREEN_IP = vol.Schema({vol.Required(JD_CENTRAL_SCREEN_IP): str})
 
 class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
-    """Handle a config flow for JingDong XIoT."""
+    """Handle a config flow for JingDong Home."""
 
     VERSION = 1
 
@@ -75,7 +75,7 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
             # 创建配置条目
             return self.async_create_entry(
-                title="JingDong XIoT (" + self._central_screen_ip + ")",
+                title="JingDong Home (" + self._central_screen_ip + ")",
                 data={
                     JD_CENTRAL_SCREEN_IP: self._central_screen_ip,
                     SELECTED_DEVICE_IDS: self._selected_device_ids,
@@ -109,7 +109,7 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
 # ================== 新增 Options Flow Handler ==================
 class OptionsFlowHandler(config_entries.OptionsFlow):
-    """Handle options flow for JingDong XIoT."""
+    """Handle options flow for JingDong Home."""
 
     def __init__(self, config_entry: config_entries.ConfigEntry) -> None:
         """Initialize options flow."""

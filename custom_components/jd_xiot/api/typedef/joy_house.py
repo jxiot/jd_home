@@ -1,4 +1,4 @@
-"""JoyHouse for the JingDong XIoT integration."""
+"""JoyHouse for the JingDong Home integration."""
 
 from typing import Any, TypedDict
 

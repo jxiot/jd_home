@@ -1,4 +1,4 @@
-"""Constants for the JingDong XIoT integration."""
+"""Constants for the JingDong Home integration."""
 
 DOMAIN = "jd_xiot"
 JD_CENTRAL_SCREEN_IP = "central_screen_ip"

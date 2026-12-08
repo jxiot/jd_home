@@ -2,14 +2,14 @@
   "config": {
     "step": {
       "central_screen_ip": {
-        "title": "JingDong XIoT - Central Screen",
+        "title": "JingDong Home - Central Screen",
         "description": "Enter the IP address of the central control screen.",
         "data": {
           "central_screen_ip": "IP address"
         }
       },
       "devices": {
-        "title": "JingDong XIoT - Select Devices",
+        "title": "JingDong Home - Select Devices",
         "description": "Select the devices to add to Home Assistant.",
         "data": {
           "device_ids": "Devices"
@@ -26,7 +26,7 @@
   "options": {
     "step": {
       "devices": {
-        "title": "JingDong XIoT - Reselect Devices",
+        "title": "JingDong Home - Reselect Devices",
         "description": "Select the devices to sync to Home Assistant.",
         "data": {
           "device_ids": "Devices"

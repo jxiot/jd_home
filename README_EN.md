@@ -1,9 +1,9 @@
 [简体中文](README.md) | **English**
 
-# JingDong XIoT for Home Assistant
+# JingDong Home for Home Assistant
 
-A custom Home Assistant integration that connects JingDong Xiaojia (JD XIoT)
-smart-home devices through the central control screen on your local network.
+A custom Home Assistant integration that connects JingDong Home smart-home
+devices through the central control screen on your local network.
 
 > The integration performs local control via the `jd-xiot-core` and
 > `jd-xiot-device-controller` libraries. Home Assistant and the central
@@ -34,7 +34,7 @@ smart-home devices through the central control screen on your local network.
 2. Open the `⋮` menu → **Add from link**, enter
    `https://github.com/jxiot/jd_xiot_ha` (choose **Integration** if asked)
 3. Connect GitHub when prompted (<https://github.com/login/device>)
-4. Open **JingDong XIoT** and select **Install**
+4. Open **JingDong Home** and select **Install**
 5. Restart Home Assistant
 
 > HACS was replaced by the built-in Marketplace in Home Assistant 2026.11;
@@ -45,7 +45,7 @@ smart-home devices through the central control screen on your local network.
 1. Open HACS, click `⋮` in the top-right corner → **Custom repositories**
 2. Enter `https://github.com/jxiot/jd_xiot_ha` as the URL and choose
    **Integration** as the category
-3. Search for **JingDong XIoT** in HACS and download it
+3. Search for **JingDong Home** in HACS and download it
 4. Restart Home Assistant
 
 ### Manual installation
@@ -57,7 +57,7 @@ your Home Assistant configuration directory, then restart Home Assistant.
 ## Configuration
 
 1. Go to **Settings → Devices & Services → Add Integration**
-2. Search for **JingDong XIoT**
+2. Search for **JingDong Home**
 3. Enter the IP address of the central control screen
 4. Select the devices to add to Home Assistant and submit
 

@@ -1,1 +1,1 @@
-"""TypedDict definitions for JD XIoT data structures."""
+"""TypedDict definitions for JD Home data structures."""

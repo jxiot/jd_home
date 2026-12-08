@@ -1,4 +1,4 @@
-"""Switch Entities for JingDong XIoT integration."""
+"""Switch Entities for JingDong Home integration."""
 
 from .jd._jdzn1kg01lf.jdzn1kg01lf_entity import DeviceJdzn1kg01lfEntity
 from .jd._jdzn1kg04lf.jdzn1kg04lf_entity import DeviceJdzn1kg04lfEntity

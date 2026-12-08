@@ -1,1 +1,1 @@
-"""Type definitions and utilities for JingDong XIoT integration."""
+"""Type definitions and utilities for JingDong Home integration."""

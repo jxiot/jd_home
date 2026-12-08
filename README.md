@@ -1,8 +1,8 @@
 **简体中文** | [English](README_EN.md)
 
-# JingDong XIoT for Home Assistant
+# JingDong Home for Home Assistant
 
-通过局域网中控屏接入京东小家（JD XIoT）智能家居设备的 Home Assistant 自定义集成。
+通过局域网中控屏接入京东小家（JD Home）智能家居设备的 Home Assistant 自定义集成。
 
 > 本集成基于 `jd-xiot-core` 与 `jd-xiot-device-controller` 两个库实现本地控制，
 > 需要 Home Assistant 与中控屏处于同一局域网。
@@ -31,7 +31,7 @@
 2. 点击右上角 `⋮` → **Add from link**，填入
    `https://github.com/jxiot/jd_xiot_ha` 并添加（提示选择类型时选 **Integration**）
 3. 按提示连接 GitHub（<https://github.com/login/device> 输入设备码）
-4. 打开 **JingDong XIoT**，点击 **Install**
+4. 打开 **JingDong Home**，点击 **Install**
 5. 重启 Home Assistant
 
 > Home Assistant 2026.11 起，HACS 已被内置的 Marketplace 取代，新版本请使用以上方式。
@@ -40,7 +40,7 @@
 
 1. 打开 HACS，点击右上角 `⋮` → **自定义存储库（Custom repositories）**
 2. URL 填写 `https://github.com/jxiot/jd_xiot_ha`，类别选择 **Integration**
-3. 在 HACS 中搜索 **JingDong XIoT** 并下载
+3. 在 HACS 中搜索 **JingDong Home** 并下载
 4. 重启 Home Assistant
 
 ### 手动安装
@@ -51,7 +51,7 @@
 ## 配置
 
 1. 进入 **设置 → 设备与服务 → 添加集成**
-2. 搜索 **JingDong XIoT**
+2. 搜索 **JingDong Home**
 3. 输入中控屏的 IP 地址
 4. 勾选需要添加到 Home Assistant 的设备并提交
 

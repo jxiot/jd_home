@@ -1,6 +1,6 @@
 **简体中文** | [English](#english)
 
-# JingDong XIoT 人工测试指南
+# JingDong Home 人工测试指南
 
 用于在 Home Assistant 中安装并人工验证 `jd_xiot` 集成。
 建议使用干净或独立的 Home Assistant 实例，以便同时验证依赖安装与首次配置。
@@ -170,7 +170,7 @@ hass --config ~/ha-test/config
 3. 如提示无法识别类型，在 **Type** 中选择 **Integration** 后再次 Add
 4. 添加自定义存储库需要连接 GitHub，按页面提示访问
    <https://github.com/login/device> 输入设备码完成授权
-5. 在列表中打开 **JingDong XIoT**，点击 **Install**（默认安装最新稳定版 `v0.1.11`）
+5. 在列表中打开 **JingDong Home**，点击 **Install**（默认安装最新稳定版 `v0.1.11`）
 6. 重启 Home Assistant（Marketplace 会生成「需要重启」的修复提示）
 
 ### 方式 C：HACS（仅 Home Assistant < 2026.11）
@@ -186,19 +186,19 @@ hass --config ~/ha-test/config
 
 1. 打开 HACS，点击右上角 `⋮` → **自定义存储库（Custom repositories）**
 2. URL 填写 `https://github.com/jxiot/jd_xiot_ha`，类别选择 **Integration**
-3. 搜索 **JingDong XIoT**，下载 `v0.1.11`
+3. 搜索 **JingDong Home**，下载 `v0.1.11`
 4. 重启 Home Assistant
 
 ## 4. 首次配置
 
 1. 进入 **设置 → 设备与服务 → 添加集成**
-2. 搜索 **JingDong XIoT**
+2. 搜索 **JingDong Home**
 3. 输入中控屏 IP，提交
 4. 勾选需要添加的设备，提交
 
 检查点：
 
-- [ ] 集成卡片「JingDong XIoT」出现且状态正常
+- [ ] 集成卡片「JingDong Home」出现且状态正常
 - [ ] 设备与服务页面出现对应设备
 - [ ] 设备图标为京东小家官方图标（Home Assistant 2026.3+）
 - [ ] 灯光 / 开关 / 窗帘 / 媒体播放器实体已生成
@@ -282,7 +282,7 @@ grep -iE "jd_xiot|jd_xiot_device_controller|jd_xiot_core" <config>/home-assistan
 
 ## 10. 清理
 
-1. 设置 → 设备与服务 → JingDong XIoT → 删除集成
+1. 设置 → 设备与服务 → JingDong Home → 删除集成
 2. 删除 `custom_components/jd_xiot/` 目录（含 `__pycache__`）
 3. 重启 Home Assistant
 4. 如使用本指南的 Docker 实例：`docker rm -f ha-test && rm -rf ~/ha-test`
@@ -344,7 +344,7 @@ Choose one of:
   **Add from link**, enter `https://github.com/jxiot/jd_xiot_ha` (type
   **Integration** if asked), connect GitHub via
   <https://github.com/login/device> when prompted, then open
-  **JingDong XIoT** and select **Install**. Restart Home Assistant afterwards.
+  **JingDong Home** and select **Install**. Restart Home Assistant afterwards.
 - **HACS (only Home Assistant < 2026.11)**: HACS was replaced by the built-in
   Marketplace and can no longer be installed on 2026.11+. On older versions,
   add `https://github.com/jxiot/jd_xiot_ha` as a custom repository
@@ -353,7 +353,7 @@ Choose one of:
 ### First-time setup
 
 1. **Settings → Devices & Services → Add Integration**
-2. Search **JingDong XIoT**
+2. Search **JingDong Home**
 3. Enter the central screen's IP address
 4. Select the devices to add and submit
 
