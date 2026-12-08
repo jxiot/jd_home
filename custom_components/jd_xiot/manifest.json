@@ -1,6 +1,11 @@
 {
   "domain": "jd_xiot",
   "name": "JingDong XIoT",
+  "categories": [
+    "hubs_protocols.smart_home_hubs",
+    "lighting.bulbs_lamps",
+    "plugs_switches"
+  ],
   "codeowners": [
     "@gkcity"
   ],
@@ -8,6 +13,7 @@
   "documentation": "https://github.com/jxiot/jd_xiot_ha",
   "integration_type": "hub",
   "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/jxiot/jd_xiot_ha/issues",
   "requirements": [
     "jd-xiot-core>=0.0.16",
     "jd-xiot-device-controller>=0.1.3"
