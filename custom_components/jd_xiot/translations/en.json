@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "central_screen_ip": {
+        "title": "JingDong XIoT - Central Screen",
+        "description": "Enter the IP address of the central control screen.",
+        "data": {
+          "central_screen_ip": "IP address"
+        }
+      },
+      "devices": {
+        "title": "JingDong XIoT - Select Devices",
+        "description": "Select the devices to add to Home Assistant.",
+        "data": {
+          "device_ids": "Devices"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This central screen is already configured."
+    },
+    "create_entry": {
+      "default": "Successfully configured"
+    }
+  },
+  "options": {
+    "step": {
+      "devices": {
+        "title": "JingDong XIoT - Reselect Devices",
+        "description": "Select the devices to sync to Home Assistant.",
+        "data": {
+          "device_ids": "Devices"
+        }
+      }
+    }
+  }
+}

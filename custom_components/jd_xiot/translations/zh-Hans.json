@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "central_screen_ip": {
+        "title": "京东小家 - 配置中控屏",
+        "description": "请输入中控屏的 IP 地址。",
+        "data": {
+          "central_screen_ip": "IP 地址"
+        }
+      },
+      "devices": {
+        "title": "京东小家 - 选择设备",
+        "description": "请选择要添加到 Home Assistant 的设备。",
+        "data": {
+          "device_ids": "设备列表"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "该中控屏已配置。"
+    },
+    "create_entry": {
+      "default": "配置成功"
+    }
+  },
+  "options": {
+    "step": {
+      "devices": {
+        "title": "京东小家 - 重新选择设备",
+        "description": "请选择要同步到 Home Assistant 的设备。",
+        "data": {
+          "device_ids": "设备列表"
+        }
+      }
+    }
+  }
+}

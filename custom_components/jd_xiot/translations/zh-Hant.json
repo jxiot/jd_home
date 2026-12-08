@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "central_screen_ip": {
+        "title": "京東小家 - 設定中控螢幕",
+        "description": "請輸入中控螢幕的 IP 位址。",
+        "data": {
+          "central_screen_ip": "IP 位址"
+        }
+      },
+      "devices": {
+        "title": "京東小家 - 選擇裝置",
+        "description": "請選擇要加入 Home Assistant 的裝置。",
+        "data": {
+          "device_ids": "裝置列表"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "此中控螢幕已設定。"
+    },
+    "create_entry": {
+      "default": "設定成功"
+    }
+  },
+  "options": {
+    "step": {
+      "devices": {
+        "title": "京東小家 - 重新選擇裝置",
+        "description": "請選擇要同步到 Home Assistant 的裝置。",
+        "data": {
+          "device_ids": "裝置列表"
+        }
+      }
+    }
+  }
+}
