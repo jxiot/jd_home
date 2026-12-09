@@ -12,7 +12,10 @@
 ## 功能
 
 - 通过中控屏 IP 自动获取并添加设备，无需登录京东账号
-- 支持灯光、开关、窗帘、媒体播放器四类实体
+- 支持灯光、开关、窗帘、温控、风扇、热水器、传感器、二元传感器、
+  下拉选择、数值、按钮、媒体播放器共 12 类实体
+- 灯光、开关、窗帘、媒体播放器提供型号专用适配；其余 76 个型号按设备物模型
+  自动生成实体（主实体 + 辅助开关/传感器/选择/数值/按钮）
 - 支持在集成选项中重新选择要同步的设备
 - 界面支持英文、简体中文、繁体中文
 
@@ -20,10 +23,19 @@
 
 | 平台 | 型号 |
 | --- | --- |
-| 灯光 Light | `jdznsd01sy`、`jdznsd02sy`、`jdznsd03sy`、`jdznsd04sy`、`jdzntd01sy`、`jdzntd02sy`、`jdznxtd01sy`、`jdznxtd02sy`、`jdznxtd03sy` |
-| 开关 Switch | `jdzn1kg01lf`、`jdzn1kg04lf`、`jdzn2kg02lf`、`jdzn2kg05lf`、`jdzn3kg03lf`、`jdzn3kg06lf` |
+| 灯光 Light | `jdznsd01sy`、`jdznsd02sy`、`jdznsd03sy`、`jdznsd04sy`、`jdzntd01sy`、`jdzntd02sy`、`jdznxtd01sy`、`jdznxtd02sy`、`jdznxtd03sy`、`d1-max-150`、`hhlt0706`、`jd-fl31`、`jdo-20`、`jz_fy`、`jz_fy_jx`、`jz_fy_qk`、`qil-led_ai` |
+| 开关 Switch | `jdzn1kg01lf`、`jdzn1kg04lf`、`jdzn2kg02lf`、`jdzn2kg05lf`、`jdzn3kg03lf`、`jdzn3kg06lf`、`l2`（智能插座） |
 | 窗帘 Cover | `jdzncl01dy` |
+| 温控 Climate | `e5f1b76`、`f1-pro`、`kfr-35gw-j22bpd22-1`、`kfr-50gw`、`kfr-51lw-j11bpd11-1`、`kfr-72lw_j11bpd11-1`、`mbo001`（空调）、`hyr22xgr`（取暖器） |
+| 风扇 Fan | `20176`、`fs-dc35d1r`、`kj900f-x99`（空气净化器）、`space-y-d60-n1`（消毒机）、`cxw-200-j6058`（烟机） |
+| 热水器 Water Heater | `a6prox`、`awh1286`、`awh1289`、`es60-e7ai` |
 | 媒体播放器 Media Player | `jdzhp01qs`、`jdzhp02qs` |
+
+其余品类（浴霸、浴室柜、咖啡机、电饭煲、制冰机、按摩椅、烤箱、体脂秤、
+淋浴设备、智能床、智能水杯、智能毛巾架、蒸烤箱、茶吧机、马桶、跑步机、
+洗衣机、净水器等）通过通用实体生成传感器、二元传感器、开关、下拉选择、
+数值和按钮。若某个型号未被识别，日志中会出现 `Create Device Controller
+failed`，可在集成选项中重新选择设备后再试。
 
 ## 安装
 

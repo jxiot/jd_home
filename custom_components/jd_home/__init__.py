@@ -12,7 +12,20 @@ from .api.jd_client import JingDongClient
 _LOGGER = logging.getLogger(__name__)
 
 # 支持的设备类型列表
-_PLATFORMS: list[Platform] = [Platform.LIGHT, Platform.SWITCH, Platform.COVER, Platform.MEDIA_PLAYER]
+_PLATFORMS: list[Platform] = [
+    Platform.LIGHT,
+    Platform.SWITCH,
+    Platform.COVER,
+    Platform.MEDIA_PLAYER,
+    Platform.CLIMATE,
+    Platform.FAN,
+    Platform.WATER_HEATER,
+    Platform.SENSOR,
+    Platform.BINARY_SENSOR,
+    Platform.SELECT,
+    Platform.NUMBER,
+    Platform.BUTTON,
+]
 
 # 定义配置条目的类型
 type JdHomeConfigEntry = ConfigEntry[JingDongClient]

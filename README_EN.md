@@ -15,7 +15,11 @@ devices through the central control screen on your local network.
 
 - Discover and add devices automatically from the central screen's IP address;
   no JingDong account required
-- Supports four entity types: lights, switches, covers and media players
+- Supports 12 entity types: lights, switches, covers, climate, fans, water
+  heaters, sensors, binary sensors, selects, numbers, buttons and media players
+- Lights, switches, covers and media players have model-specific adapters; the
+  remaining 76 device models are mapped automatically from their device
+  specifications (main entity plus auxiliary switches/sensors/selects/numbers/buttons)
 - Re-select which devices to sync from the integration options
 - UI available in English, Simplified Chinese and Traditional Chinese
 
@@ -23,10 +27,21 @@ devices through the central control screen on your local network.
 
 | Platform | Model |
 | --- | --- |
-| Light | `jdznsd01sy`, `jdznsd02sy`, `jdznsd03sy`, `jdznsd04sy`, `jdzntd01sy`, `jdzntd02sy`, `jdznxtd01sy`, `jdznxtd02sy`, `jdznxtd03sy` |
-| Switch | `jdzn1kg01lf`, `jdzn1kg04lf`, `jdzn2kg02lf`, `jdzn2kg05lf`, `jdzn3kg03lf`, `jdzn3kg06lf` |
+| Light | `jdznsd01sy`, `jdznsd02sy`, `jdznsd03sy`, `jdznsd04sy`, `jdzntd01sy`, `jdzntd02sy`, `jdznxtd01sy`, `jdznxtd02sy`, `jdznxtd03sy`, `d1-max-150`, `hhlt0706`, `jd-fl31`, `jdo-20`, `jz_fy`, `jz_fy_jx`, `jz_fy_qk`, `qil-led_ai` |
+| Switch | `jdzn1kg01lf`, `jdzn1kg04lf`, `jdzn2kg02lf`, `jdzn2kg05lf`, `jdzn3kg03lf`, `jdzn3kg06lf`, `l2` (smart plug) |
 | Cover | `jdzncl01dy` |
+| Climate | `e5f1b76`, `f1-pro`, `kfr-35gw-j22bpd22-1`, `kfr-50gw`, `kfr-51lw-j11bpd11-1`, `kfr-72lw_j11bpd11-1`, `mbo001` (air conditioner), `hyr22xgr` (radiator) |
+| Fan | `20176`, `fs-dc35d1r`, `kj900f-x99` (air purifier), `space-y-d60-n1` (air sterilizer), `cxw-200-j6058` (hood) |
+| Water Heater | `a6prox`, `awh1286`, `awh1289`, `es60-e7ai` |
 | Media Player | `jdzhp01qs`, `jdzhp02qs` |
+
+Other categories (bath heaters, bathroom cabinets, coffee machines, rice
+cookers, ice makers, massage chairs, ovens, scales, showers, smart beds, smart
+cups, towel racks, steam ovens, tea bars, toilets, treadmills, washing machines,
+water purifiers, etc.) are mapped through generic entities for sensors, binary
+sensors, switches, selects, numbers and buttons. If a model is not recognised,
+`Create Device Controller failed` appears in the log; re-select the devices from
+the integration options and try again.
 
 ## Installation
 

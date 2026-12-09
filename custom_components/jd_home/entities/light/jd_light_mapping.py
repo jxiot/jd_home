@@ -4,6 +4,9 @@ import logging
 
 from custom_components.jd_home.api.jd_client import JingDongClient
 from custom_components.jd_home.api.typedef.joy_device_detail import JoyDeviceDetail
+from custom_components.jd_home.entities.common.aux import aux_light_entities
+from custom_components.jd_home.entities.common.light import GenericLightEntity
+from custom_components.jd_home.entities.common.spec import find_service
 from jd_xiot_device_controller.device_mapping import create_device_controller
 
 from homeassistant.components.light import LightEntity
@@ -28,10 +31,14 @@ def register_light_entity(cls):
     return cls
 
 
-def create_light_entity(
+def create_light_entities(
     device_type: str, client: JingDongClient, detail: JoyDeviceDetail
-) -> LightEntity | None:
-    """根据 TYPE 字符串创建灯光实例.
+) -> list[LightEntity]:
+    """创建一台设备的所有灯光实体.
+
+    - 灯光品类：优先使用已注册的专用实体类，否则使用通用灯光实体；
+    - 其他品类：把设备上的 ``light`` / ``night-light`` / ``ambient-light``
+      服务生成为辅助灯（如浴霸照明、烟机灯）。
 
     Args:
         device_type: Device Type
@@ -39,23 +46,26 @@ def create_light_entity(
         detail: Device Detail Info
 
     Returns:
-        初始化后的灯光实例，若类型不存在则返回 None
+        初始化后的灯光实体列表
     """
-
     device = create_device_controller(device_type)
     if device is None:
         _LOGGER.info("Create Device Controller failed: %s", device_type)
-        return None
+        return []
     device.did = detail["did"]
 
-    if device.type.name != "light":
-        _LOGGER.info("Ignore non-lighting equipment: %s", device_type)
-        return None
+    entities: list[LightEntity] = []
+    if device.type.name == "light":
+        clazz = _entities.get(device_type)
+        if clazz is not None:
+            entities.append(clazz(device, client, detail))
+        else:
+            service = find_service(device, ("light",))
+            if service is not None:
+                _LOGGER.info("Create generic light: %s", device_type)
+                entities.append(GenericLightEntity(device, client, detail, service))
+            else:
+                _LOGGER.info("No light service found: %s", device_type)
 
-    _LOGGER.info("Create Light Entity: %s (entities: %d)", device_type, len(_entities))
-
-    clazz = _entities.get(device_type)
-    if clazz is None:
-        _LOGGER.info("Entity Class not found: %s", device_type)
-        return None
-    return clazz(device, client, detail)
+    entities.extend(aux_light_entities(device, client, detail))
+    return entities

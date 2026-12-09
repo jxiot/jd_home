@@ -130,7 +130,7 @@ hass --config ~/ha-test/config
 
    ```bash
    mkdir -p <config>/custom_components
-   curl -LO https://github.com/jxiot/jd_home/releases/download/v0.1.13/jd_home.zip
+   curl -LO https://github.com/jxiot/jd_home/releases/download/v0.2.0/jd_home.zip
    unzip -o jd_home.zip -d /tmp/jd_home_extract
    ```
 
@@ -170,7 +170,7 @@ hass --config ~/ha-test/config
 3. 如提示无法识别类型，在 **Type** 中选择 **Integration** 后再次 Add
 4. 添加自定义存储库需要连接 GitHub，按页面提示访问
    <https://github.com/login/device> 输入设备码完成授权
-5. 在列表中打开 **JingDong Home**，点击 **Install**（默认安装最新稳定版 `v0.1.13`）
+5. 在列表中打开 **JingDong Home**，点击 **Install**（默认安装最新稳定版 `v0.2.0`）
 6. 重启 Home Assistant（Marketplace 会生成「需要重启」的修复提示）
 
 ### 方式 C：HACS（仅 Home Assistant < 2026.11）
@@ -186,7 +186,7 @@ hass --config ~/ha-test/config
 
 1. 打开 HACS，点击右上角 `⋮` → **自定义存储库（Custom repositories）**
 2. URL 填写 `https://github.com/jxiot/jd_home`，类别选择 **Integration**
-3. 搜索 **JingDong Home**，下载 `v0.1.13`
+3. 搜索 **JingDong Home**，下载 `v0.2.0`
 4. 重启 Home Assistant
 
 ## 4. 首次配置
@@ -202,7 +202,10 @@ hass --config ~/ha-test/config
 - [ ] 设备与服务页面出现对应设备
 - [ ] 设备图标为京东小家官方图标（Home Assistant 2026.3+）
 - [ ] 灯光 / 开关 / 窗帘 / 媒体播放器实体已生成
-- [ ] 实体 `unique_id` 形如 `jd_home_<did>`
+- [ ] 空调、取暖器生成温控实体；风扇、净化器、烟机生成风扇实体；
+      热水器生成热水器实体
+- [ ] 其余品类生成传感器 / 二元传感器 / 下拉选择 / 数值 / 按钮等辅助实体
+- [ ] 实体 `unique_id` 形如 `jd_home_<kind>_<did>[_<siid>]`
 
 ## 5. 功能验证清单
 
@@ -221,6 +224,28 @@ hass --config ~/ha-test/config
 
 - [ ] 打开 / 关闭 / 停止
 - [ ] 位置百分比设置与回读
+
+### 温控（空调 / 取暖器）
+
+- [ ] 开关机，模式（自动 / 制冷 / 除湿 / 送风 / 制热）切换正确
+- [ ] 目标温度设置与回读正确，步长为 1 ℃
+- [ ] 风速档位切换正确（支持的型号）
+
+### 风扇（风扇 / 净化器 / 消毒机 / 烟机）
+
+- [ ] 开关机；风速百分比或预设档位切换正确
+- [ ] 烟机通过独立的风速服务控制，照明实体独立可用
+
+### 热水器
+
+- [ ] 开关机、目标温度设置与回读
+- [ ] 工作模式（速热 / 节能等）切换正确
+
+### 传感器与辅助实体
+
+- [ ] 温度、湿度、PM2.5、滤芯寿命等传感器数值正确
+- [ ] 可写枚举以「下拉选择」出现，可写数值范围以「数值」出现
+- [ ] 零参数动作以「按钮」出现，点击后设备有响应
 
 ### 媒体播放器
 
@@ -348,7 +373,7 @@ Choose one of:
 - **HACS (only Home Assistant < 2026.11)**: HACS was replaced by the built-in
   Marketplace and can no longer be installed on 2026.11+. On older versions,
   add `https://github.com/jxiot/jd_home` as a custom repository
-  (category **Integration**), download `v0.1.13` and restart.
+  (category **Integration**), download `v0.2.0` and restart.
 
 ### First-time setup
 
@@ -364,6 +389,10 @@ Choose one of:
 - [ ] Lights: on/off, brightness, color temperature (supported models)
 - [ ] Switches: each button works independently, state reads back correctly
 - [ ] Covers: open/close/stop, position set and read back
+- [ ] Climate: on/off, HVAC modes, target temperature and fan speed
+- [ ] Fans: on/off, percentage or preset modes (hood fan uses its own service)
+- [ ] Water heaters: on/off, target temperature and operation mode
+- [ ] Sensors and auxiliary entities: values, selects, numbers and buttons work
 - [ ] Media player responds to `media_player.play_media` on both gateway
       versions (v1 `...:1` and v2 `...:2`)
 - [ ] Options flow re-selects devices and reloads the integration
